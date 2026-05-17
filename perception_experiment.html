@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Perception Experiment — Get Haunted University</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Georgia, serif;
+      background: #0e0d0b;
+      color: #d4c9ae;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+
+    .wrap {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .brand-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .brand-top {
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: #8a7f6a;
+      margin-bottom: 1rem;
+    }
+
+    .brand-title {
+      font-size: 28px;
+      font-weight: bold;
+      color: #d4c9ae;
+      margin-bottom: 0.5rem;
+    }
+
+    .brand-sub {
+      font-size: 15px;
+      color: #8a7f6a;
+      font-style: italic;
+    }
+
+    .divider {
+      border: none;
+      border-top: 0.5px solid #2a2720;
+      margin: 1.5rem 0;
+    }
+
+    .intro {
+      font-size: 15px;
+      color: #8a7f6a;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+      font-style: italic;
+    }
+
+    .progress {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 1.5rem;
+    }
+
+    .prog-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #2a2720;
+      transition: background 0.3s;
+    }
+
+    .prog-dot.done { background: #c8a060; }
+
+    .q-card {
+      background: #1a1814;
+      border: 0.5px solid #2a2720;
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .q-label {
+      font-size: 11px;
+      color: #5f5e5a;
+      letter-spacing: 3px;
+      margin-bottom: 0.75rem;
+    }
+
+    .q-text {
+      font-size: 18px;
+      color: #d4c9ae;
+      margin-bottom: 1.25rem;
+      line-height: 1.5;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .opt-btn {
+      background: #121110;
+      border: 0.5px solid #2a2720;
+      border-radius: 6px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-family: Georgia, serif;
+      color: #8a7f6a;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+    }
+
+    .opt-btn:hover {
+      border-color: #4a4540;
+      color: #c4b89a;
+    }
+
+    .opt-btn.selected {
+      border: 1.5px solid #c8a060;
+      background: rgba(200,160,96,0.08);
+      color: #d4c9ae;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      font-size: 15px;
+      font-family: Georgia, serif;
+      font-style: italic;
+      background: #1a1814;
+      border: 0.5px solid #4a4540;
+      border-radius: 6px;
+      color: #c4b89a;
+      cursor: pointer;
+      margin-top: 1rem;
+      letter-spacing: 0.5px;
+      transition: all 0.15s;
+    }
+
+    .submit-btn:hover { background: #221e18; border-color: #c8a060; }
+
+    .submit-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .results { display: none; }
+
+    .result-card {
+      background: #1a1814;
+      border: 0.5px solid #2a2720;
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .result-q {
+      font-size: 12px;
+      color: #5f5e5a;
+      letter-spacing: 1px;
+      margin-bottom: 0.75rem;
+      font-style: italic;
+    }
+
+    .result-answer {
+      font-size: 15px;
+      color: #d4c9ae;
+      margin-bottom: 1.25rem;
+      padding: 10px 14px;
+      background: rgba(200,160,96,0.08);
+      border-left: 2px solid #c8a060;
+      border-radius: 0;
+      line-height: 1.5;
+    }
+
+    .spread-label {
+      font-size: 11px;
+      color: #5f5e5a;
+      letter-spacing: 2px;
+      margin-bottom: 0.75rem;
+    }
+
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .bar-opt {
+      font-size: 12px;
+      color: #5f5e5a;
+      min-width: 160px;
+      line-height: 1.3;
+    }
+
+    .bar-opt.yours {
+      color: #c4b89a;
+      font-weight: bold;
+    }
+
+    .bar-track {
+      flex: 1;
+      background: #2a2720;
+      border-radius: 3px;
+      height: 6px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 3px;
+      background: #3a3530;
+      transition: width 0.8s ease;
+    }
+
+    .bar-fill.yours { background: #c8a060; }
+
+    .bar-pct {
+      font-size: 11px;
+      color: #5f5e5a;
+      min-width: 28px;
+      text-align: right;
+    }
+
+    .insight-box {
+      background: #121110;
+      border: 0.5px solid #2a2720;
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .insight-label {
+      font-size: 10px;
+      color: #5f5e5a;
+      letter-spacing: 4px;
+      margin-bottom: 0.75rem;
+    }
+
+    .insight-text {
+      font-size: 15px;
+      color: #8a7f6a;
+      line-height: 1.8;
+      font-style: italic;
+    }
+
+    .closing-q {
+      font-size: 20px;
+      color: #d4c9ae;
+      margin: 2rem 0 0.75rem;
+      line-height: 1.4;
+    }
+
+    .closing-sub {
+      font-size: 14px;
+      color: #8a7f6a;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .share-link {
+      display: block;
+      text-align: center;
+      padding: 14px;
+      background: #1a1814;
+      border: 0.5px solid #c8a060;
+      border-radius: 6px;
+      color: #c8a060;
+      font-family: Georgia, serif;
+      font-size: 14px;
+      font-style: italic;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+      margin-bottom: 2rem;
+      transition: background 0.15s;
+    }
+
+    .share-link:hover { background: rgba(200,160,96,0.08); }
+
+    .footer {
+      text-align: center;
+      font-size: 11px;
+      color: #3a3530;
+      letter-spacing: 3px;
+      padding: 2rem 0 1rem;
+    }
+
+    @media (max-width: 480px) {
+      .bar-opt { min-width: 110px; font-size: 11px; }
+      .brand-title { font-size: 22px; }
+      .q-text { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="brand-header">
+    <div class="brand-top">GET HAUNTED UNIVERSITY  ×  PARANORMALLY BLONDE</div>
+    <div class="brand-title">The Perception Experiment</div>
+    <div class="brand-sub">How we see the same thing differently</div>
+  </div>
+
+  <hr class="divider">
+
+  <p class="intro">No right answers here. Just honest ones. Choose the response that feels most true to how you actually experience things — not how you think you should. Five questions. See how your perception compares.</p>
+
+  <div class="progress" id="progress">
+    <div class="prog-dot" id="d0"></div>
+    <div class="prog-dot" id="d1"></div>
+    <div class="prog-dot" id="d2"></div>
+    <div class="prog-dot" id="d3"></div>
+    <div class="prog-dot" id="d4"></div>
+  </div>
+
+  <div id="questions">
+
+    <div class="q-card">
+      <div class="q-label">QUESTION 1 OF 5</div>
+      <div class="q-text">You walk into a location for the first time. What arrives first?</div>
+      <div class="options">
+        <button class="opt-btn" onclick="select(0,this)">A feeling in my body</button>
+        <button class="opt-btn" onclick="select(0,this)">What I already know about the history</button>
+        <button class="opt-btn" onclick="select(0,this)">What my equipment shows me</button>
+        <button class="opt-btn" onclick="select(0,this)">Nothing yet — I wait and observe</button>
+        <button class="opt-btn" onclick="select(0,this)">An image or impression</button>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">QUESTION 2 OF 5</div>
+      <div class="q-text">Someone shares an experience you can't explain or verify. Your first response is —</div>
+      <div class="options">
+        <button class="opt-btn" onclick="select(1,this)">Tell me more</button>
+        <button class="opt-btn" onclick="select(1,this)">What evidence do you have?</button>
+        <button class="opt-btn" onclick="select(1,this)">I believe you</button>
+        <button class="opt-btn" onclick="select(1,this)">I wonder what caused it</button>
+        <button class="opt-btn" onclick="select(1,this)">I want to understand what it meant to you</button>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">QUESTION 3 OF 5</div>
+      <div class="q-text">A beautiful sky. Moving water. Grass in the wind. What catches your attention first?</div>
+      <div class="options">
+        <button class="opt-btn" onclick="select(2,this)">The sky</button>
+        <button class="opt-btn" onclick="select(2,this)">The water</button>
+        <button class="opt-btn" onclick="select(2,this)">The color</button>
+        <button class="opt-btn" onclick="select(2,this)">The movement</button>
+        <button class="opt-btn" onclick="select(2,this)">The feeling of being in it</button>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">QUESTION 4 OF 5</div>
+      <div class="q-text">You experience something in a location you can't explain. You are most likely to —</div>
+      <div class="options">
+        <button class="opt-btn" onclick="select(3,this)">Sit with it quietly</button>
+        <button class="opt-btn" onclick="select(3,this)">Try to capture it on equipment</button>
+        <button class="opt-btn" onclick="select(3,this)">Share it immediately with my team</button>
+        <button class="opt-btn" onclick="select(3,this)">Question whether it was real</button>
+        <button class="opt-btn" onclick="select(3,this)">Ask who might have been here</button>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">QUESTION 5 OF 5</div>
+      <div class="q-text">The most honest thing you can say about a paranormal experience is —</div>
+      <div class="options">
+        <button class="opt-btn" onclick="select(4,this)">I don't know. This is what I experienced.</button>
+        <button class="opt-btn" onclick="select(4,this)">Here is what the evidence shows.</button>
+        <button class="opt-btn" onclick="select(4,this)">I believe it was real.</button>
+        <button class="opt-btn" onclick="select(4,this)">I need more information before I can say.</button>
+        <button class="opt-btn" onclick="select(4,this)">It changed something in me.</button>
+      </div>
+    </div>
+
+    <button class="submit-btn" id="submitBtn" onclick="showResults()" disabled>See how your perception compares →</button>
+
+  </div>
+
+  <div class="results" id="results">
+
+    <div class="result-card">
+      <div class="result-q">Q1 — You walk into a location for the first time. What arrives first?</div>
+      <div class="result-answer" id="r0"></div>
+      <div class="spread-label">HOW THE COMMUNITY TENDS TO ANSWER</div>
+      <div id="bars0"></div>
+    </div>
+
+    <div class="result-card">
+      <div class="result-q">Q2 — Someone shares an experience you can't verify. Your first response is —</div>
+      <div class="result-answer" id="r1"></div>
+      <div class="spread-label">HOW THE COMMUNITY TENDS TO ANSWER</div>
+      <div id="bars1"></div>
+    </div>
+
+    <div class="result-card">
+      <div class="result-q">Q3 — A beautiful scene. What catches your attention first?</div>
+      <div class="result-answer" id="r2"></div>
+      <div class="spread-label">HOW THE COMMUNITY TENDS TO ANSWER</div>
+      <div id="bars2"></div>
+    </div>
+
+    <div class="result-card">
+      <div class="result-q">Q4 — You experience something you can't explain. You are most likely to —</div>
+      <div class="result-answer" id="r3"></div>
+      <div class="spread-label">HOW THE COMMUNITY TENDS TO ANSWER</div>
+      <div id="bars3"></div>
+    </div>
+
+    <div class="result-card">
+      <div class="result-q">Q5 — The most honest thing you can say about a paranormal experience is —</div>
+      <div class="result-answer" id="r4"></div>
+      <div class="spread-label">HOW THE COMMUNITY TENDS TO ANSWER</div>
+      <div id="bars4"></div>
+    </div>
+
+    <div class="insight-box">
+      <div class="insight-label">WHAT THIS SHOWS</div>
+      <div class="insight-text">Every person in this community is looking at the same sky and reaching for a different crayon. None of them wrong. All of them shaped by something — temperament, loss, culture, the way they learned to trust or distrust their own perception. This is what we bring into every investigation. Every conversation. Every experience we share with each other. The variation isn't the problem. The variation is the most honest thing about us.</div>
+    </div>
+
+    <div class="closing-q">What's a crayon you brought into this space that you haven't shared with anyone yet?</div>
+    <div class="closing-sub">Bring it to the conversation. Share it with your team before your next investigation. Let's see what arrives when we stop assuming everyone sees the same sky.</div>
+
+    <a class="share-link" href="https://skool.com" target="_blank">Join the conversation at Get Haunted University →</a>
+
+    <hr class="divider">
+    <div class="footer">THE PORTRAIT EXPERIMENT  ·  GET HAUNTED UNIVERSITY  ·  PARANORMALLY BLONDE</div>
+
+  </div>
+
+</div>
+
+<script>
+  const answers = [null, null, null, null, null];
+
+  const communityData = [
+    { 'A feeling in my body': 34, 'What I already know about the history': 22, 'What my equipment shows me': 18, 'Nothing yet — I wait and observe': 15, 'An image or impression': 11 },
+    { 'Tell me more': 28, 'What evidence do you have?': 20, 'I believe you': 24, 'I wonder what caused it': 16, 'I want to understand what it meant to you': 12 },
+    { 'The sky': 18, 'The water': 24, 'The color': 14, 'The movement': 26, 'The feeling of being in it': 18 },
+    { 'Sit with it quietly': 22, 'Try to capture it on equipment': 28, 'Share it immediately with my team': 20, 'Question whether it was real': 18, 'Ask who might have been here': 12 },
+    { "I don't know. This is what I experienced.": 38, 'Here is what the evidence shows.': 16, 'I believe it was real.': 22, 'I need more information before I can say.': 14, 'It changed something in me.': 10 }
+  ];
+
+  function select(qIndex, btn) {
+    const card = btn.closest('.q-card');
+    card.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    answers[qIndex] = btn.textContent.trim();
+    document.getElementById('d' + qIndex).classList.add('done');
+    const allAnswered = answers.every(a => a !== null);
+    document.getElementById('submitBtn').disabled = !allAnswered;
+  }
+
+  function showResults() {
+    document.getElementById('questions').style.display = 'none';
+    const res = document.getElementById('results');
+    res.style.display = 'block';
+    window.scrollTo(0, 0);
+
+    answers.forEach((ans, i) => {
+      document.getElementById('r' + i).textContent = ans;
+      const data = communityData[i];
+      const container = document.getElementById('bars' + i);
+      container.innerHTML = '';
+      Object.entries(data).sort((a, b) => b[1] - a[1]).forEach(([opt, pct]) => {
+        const isYours = opt === ans;
+        const row = document.createElement('div');
+        row.className = 'bar-row';
+        row.innerHTML = `
+          <span class="bar-opt ${isYours ? 'yours' : ''}">${opt}</span>
+          <div class="bar-track"><div class="bar-fill ${isYours ? 'yours' : ''}" style="width:0%" data-pct="${pct}"></div></div>
+          <span class="bar-pct">${pct}%</span>
+        `;
+        container.appendChild(row);
+      });
+    });
+
+    setTimeout(() => {
+      document.querySelectorAll('.bar-fill').forEach(bar => {
+        bar.style.width = bar.dataset.pct + '%';
+      });
+    }, 100);
+  }
+</script>
+
+</body>
+</html>
